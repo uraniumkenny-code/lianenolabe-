@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Lianne Clock Widget</title>
   <style>
     @import url('https://fonts.cdnfonts.com/css/sf-pro-display');
@@ -16,6 +16,7 @@
     body {
       width: 100vw;
       height: 100vh;
+      height: -webkit-fill-available;
       background-color: #cfd2d3;
       font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       display: flex;
@@ -37,6 +38,7 @@
       font-size: 16px;
       letter-spacing: 0.5px;
       z-index: 10;
+      white-space: nowrap;
     }
 
     .header-right {
@@ -48,6 +50,7 @@
       font-size: 16px;
       letter-spacing: 0.5px;
       z-index: 10;
+      white-space: nowrap;
     }
 
     /* Main Central Clock Card */
@@ -63,6 +66,7 @@
       flex-direction: column;
       align-items: center;
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
+      max-width: 95vw;
     }
 
     .date-text {
@@ -73,7 +77,8 @@
       text-align: center;
       text-transform: uppercase;
       color: #000000;
-      padding-left: 12px; /* Offset to center text with letter spacing */
+      padding-left: 12px;
+      white-space: nowrap;
     }
 
     .digits-wrapper {
@@ -141,15 +146,94 @@
     text {
       font-family: 'SF Pro Display', -apple-system, sans-serif;
     }
+
+    /* Mobile Responsive Optimizations */
+    @media (max-width: 600px) {
+      .header-left {
+        top: 18px;
+        left: 16px;
+        font-size: 11px;
+      }
+
+      .header-right {
+        top: 18px;
+        right: 16px;
+        font-size: 11px;
+      }
+
+      .card-container {
+        padding: 24px 16px 18px 16px;
+        border-radius: 24px;
+      }
+
+      .date-text {
+        font-size: 13px;
+        letter-spacing: 5px;
+        margin-bottom: 14px;
+        padding-left: 5px;
+      }
+
+      .digits-wrapper {
+        gap: 6px;
+      }
+
+      .digit-box {
+        width: 68px;
+        height: 105px;
+        font-size: 72px;
+        border-radius: 2px;
+      }
+
+      .card-underline {
+        height: 8px;
+        margin-top: 10px;
+      }
+
+      .clock-left {
+        left: -90px;
+        width: 250px;
+        height: 250px;
+      }
+
+      .clock-top-right {
+        top: 45px;
+        right: -10px;
+        width: 100px;
+        height: 100px;
+      }
+
+      .clock-bottom-right {
+        bottom: -70px;
+        right: -40px;
+        width: 310px;
+        height: 310px;
+      }
+    }
+
+    /* Small Mobile Screens (iPhone SE, etc.) */
+    @media (max-width: 360px) {
+      .header-left, .header-right {
+        font-size: 9.5px;
+      }
+
+      .date-text {
+        font-size: 11px;
+        letter-spacing: 3px;
+      }
+
+      .digit-box {
+        width: 58px;
+        height: 90px;
+        font-size: 60px;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <!-- Top Headers -->
   <div class="header-left">LIANNE STILL HAS NO LABEL</div>
   <div class="header-right">GMT + MANILLA</div>
 
-  <!-- Background Left Analog Clock -->
   <div class="analog-clock clock-left">
     <svg viewBox="0 0 200 200">
       <circle cx="100" cy="100" r="95" fill="none" stroke="#111" stroke-width="8"/>
@@ -165,7 +249,6 @@
     </svg>
   </div>
 
-  <!-- Background Top-Right Analog Clock -->
   <div class="analog-clock clock-top-right">
     <svg viewBox="0 0 100 100">
       <circle cx="50" cy="50" r="46" fill="none" stroke="#111" stroke-width="5"/>
@@ -176,7 +259,6 @@
     </svg>
   </div>
 
-  <!-- Background Bottom-Right Analog Clock -->
   <div class="analog-clock clock-bottom-right">
     <svg viewBox="0 0 300 300">
       <circle cx="150" cy="150" r="142" fill="none" stroke="#111" stroke-width="10"/>
@@ -190,7 +272,6 @@
     </svg>
   </div>
 
-  <!-- Main Digital Clock Card -->
   <div class="card-container">
     <div class="date-text" id="date-display">A U G U S T &nbsp; 2 9 &nbsp; 2 0 2 6</div>
     <div class="digits-wrapper">
