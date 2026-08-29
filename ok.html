@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lianne Clock Widget</title>
+  <style>
+    @import url('https://fonts.cdnfonts.com/css/sf-pro-display');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 100vw;
+      height: 100vh;
+      background-color: #cfd2d3;
+      font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      color: #000000;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header Labels */
+    .header-left {
+      position: absolute;
+      top: 22px;
+      left: 24px;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      z-index: 10;
+    }
+
+    .header-right {
+      position: absolute;
+      top: 22px;
+      right: 24px;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      z-index: 10;
+    }
+
+    /* Main Central Clock Card */
+    .card-container {
+      position: relative;
+      z-index: 5;
+      background: rgba(215, 218, 221, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 42px 52px 32px 52px;
+      border-radius: 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
+    }
+
+    .date-text {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 12px;
+      margin-bottom: 22px;
+      text-align: center;
+      text-transform: uppercase;
+      color: #000000;
+      padding-left: 12px; /* Offset to center text with letter spacing */
+    }
+
+    .digits-wrapper {
+      display: flex;
+      gap: 10px;
+    }
+
+    .digit-box {
+      background-color: #3e3e3e;
+      width: 115px;
+      height: 175px;
+      border-radius: 2px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #ffffff;
+      font-size: 125px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      user-select: none;
+      line-height: 1;
+    }
+
+    .card-underline {
+      width: 100%;
+      height: 14px;
+      background-color: #3e3e3e;
+      margin-top: 14px;
+    }
+
+    /* Background Analog Clocks */
+    .analog-clock {
+      position: absolute;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .clock-left {
+      left: -130px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 420px;
+      height: 420px;
+    }
+
+    .clock-top-right {
+      top: 40px;
+      right: 15px;
+      width: 150px;
+      height: 150px;
+    }
+
+    .clock-bottom-right {
+      bottom: -130px;
+      right: -60px;
+      width: 540px;
+      height: 540px;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    text {
+      font-family: 'SF Pro Display', -apple-system, sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Headers -->
+  <div class="header-left">LIANNE STILL HAS NO LABEL</div>
+  <div class="header-right">GMT + MANILLA</div>
+
+  <!-- Background Left Analog Clock -->
+  <div class="analog-clock clock-left">
+    <svg viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="95" fill="none" stroke="#111" stroke-width="8"/>
+      <text x="175" y="105" font-size="16" font-weight="700" text-anchor="middle">3</text>
+      <text x="165" y="145" font-size="16" font-weight="700" text-anchor="middle">4</text>
+      <text x="140" y="175" font-size="16" font-weight="700" text-anchor="middle">5</text>
+      <text x="100" y="185" font-size="16" font-weight="700" text-anchor="middle">6</text>
+      <text x="165" y="65" font-size="16" font-weight="700" text-anchor="middle">2</text>
+      <text x="140" y="35" font-size="16" font-weight="700" text-anchor="middle">1</text>
+      <line x1="100" y1="10" x2="100" y2="18" stroke="#111" stroke-width="3"/>
+      <line id="left-hour" x1="100" y1="100" x2="145" y2="70" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+      <line id="left-min" x1="100" y1="100" x2="160" y2="115" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- Background Top-Right Analog Clock -->
+  <div class="analog-clock clock-top-right">
+    <svg viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46" fill="none" stroke="#111" stroke-width="5"/>
+      <line id="tr-hour" x1="50" y1="50" x2="30" y2="30" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+      <line id="tr-min" x1="50" y1="50" x2="75" y2="35" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+      <line id="tr-sec" x1="50" y1="50" x2="48" y2="10" stroke="#d92525" stroke-width="1.5"/>
+      <circle cx="50" cy="50" r="2" fill="#111"/>
+    </svg>
+  </div>
+
+  <!-- Background Bottom-Right Analog Clock -->
+  <div class="analog-clock clock-bottom-right">
+    <svg viewBox="0 0 300 300">
+      <circle cx="150" cy="150" r="142" fill="none" stroke="#111" stroke-width="10"/>
+      <text x="150" y="55" font-size="28" font-weight="700" text-anchor="middle">12</text>
+      <text x="255" y="160" font-size="28" font-weight="700" text-anchor="middle">2</text>
+      <text x="250" y="235" font-size="28" font-weight="700" text-anchor="middle">4</text>
+      <text x="195" y="275" font-size="28" font-weight="700" text-anchor="middle">8</text>
+      <text x="45" y="240" font-size="28" font-weight="700" text-anchor="middle">9</text>
+      <line id="br-hour" x1="150" y1="150" x2="190" y2="220" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+      <line id="br-min" x1="150" y1="150" x2="150" y2="260" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- Main Digital Clock Card -->
+  <div class="card-container">
+    <div class="date-text" id="date-display">A U G U S T &nbsp; 2 9 &nbsp; 2 0 2 6</div>
+    <div class="digits-wrapper">
+      <div class="digit-box" id="d1">1</div>
+      <div class="digit-box" id="d2">2</div>
+      <div class="digit-box" id="d3">0</div>
+      <div class="digit-box" id="d4">0</div>
+    </div>
+    <div class="card-underline"></div>
+  </div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      
+      const timeOptions = { timeZone: 'Asia/Manila', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
+      const timeString = new Intl.DateTimeFormat('en-US', timeOptions).format(now);
+      const [hours, minutes, seconds] = timeString.split(':');
+
+      const digits = (hours + minutes).padStart(4, '0');
+      document.getElementById('d1').textContent = digits[0];
+      document.getElementById('d2').textContent = digits[1];
+      document.getElementById('d3').textContent = digits[2];
+      document.getElementById('d4').textContent = digits[3];
+
+      const dateOptions = { timeZone: 'Asia/Manila', month: 'long', day: 'numeric', year: 'numeric' };
+      const dateParts = new Intl.DateTimeFormat('en-US', dateOptions).formatToParts(now);
+      let month = '', day = '', year = '';
+      
+      dateParts.forEach(part => {
+        if (part.type === 'month') month = part.value.toUpperCase().split('').join(' ');
+        if (part.type === 'day') day = part.value.split('').join(' ');
+        if (part.type === 'year') year = part.value.split('').join(' ');
+      });
+
+      document.getElementById('date-display').innerHTML = `${month} &nbsp; ${day} &nbsp; ${year}`;
+
+      const secNum = parseInt(seconds, 10);
+      const minNum = parseInt(minutes, 10);
+      const hrNum = parseInt(hours, 10) % 12;
+
+      const secDeg = (secNum / 60) * 360;
+      const minDeg = (minNum / 60) * 360 + (secNum / 60) * 6;
+      const hrDeg = (hrNum / 12) * 360 + (minNum / 60) * 30;
+
+      setHandRotation('left-hour', hrDeg, 100, 100);
+      setHandRotation('left-min', minDeg, 100, 100);
+
+      setHandRotation('tr-hour', hrDeg, 50, 50);
+      setHandRotation('tr-min', minDeg, 50, 50);
+      setHandRotation('tr-sec', secDeg, 50, 50);
+
+      setHandRotation('br-hour', hrDeg, 150, 150);
+      setHandRotation('br-min', minDeg, 150, 150);
+    }
+
+    function setHandRotation(elementId, angle, cx, cy) {
+      const el = document.getElementById(elementId);
+      if (el) {
+        el.setAttribute('transform', `rotate(${angle}, ${cx}, ${cy})`);
+      }
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+</body>
+</html>
